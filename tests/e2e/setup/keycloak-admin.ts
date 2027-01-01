@@ -84,6 +84,17 @@ export class KeycloakAdmin {
     return response.json();
   }
 
+  async setLocalizationText(realmName: string, locale: string, key: string, text: string): Promise<void> {
+    const response = await this.request(`/${realmName}/localization/${locale}/${key}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'text/plain' },
+      body: text,
+    });
+    if (!response.ok) {
+      throw new Error(`Failed to set localization text: ${response.status}`);
+    }
+  }
+
   async deleteRealm(realmName: string): Promise<void> {
     await this.request(`/${realmName}`, { method: 'DELETE' });
   }

@@ -8,6 +8,10 @@
             <div class="${properties.kcFormGroupClass!}">
                 <div class="${properties.kcLabelWrapperClass!}">
                     <label for="email-otp" class="${properties.kcLabelClass!}">${msg("loginEmailOtp")}</label>
+                    <#-- Optional hint next to the label, e.g. where the code is delivered. Shown only when the message is defined -->
+                    <#if msg("loginEmailOtpHint") != "loginEmailOtpHint">
+                        <span id="email-otp-hint">${kcSanitize(msg("loginEmailOtpHint"))?no_esc}</span>
+                    </#if>
                 </div>
 
                 <div class="${properties.kcInputWrapperClass!}">

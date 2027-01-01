@@ -23,6 +23,7 @@ export default async function globalSetup() {
     await setupBruteForceRealm();
     await setupIssuanceLimitsRealm();
     await setupClientInEmailRealm();
+    await setupFormHintRealm();
   } finally {
     await closeBrowser();
   }
@@ -124,6 +125,36 @@ async function setupClientInEmailRealm() {
     realmName,
     'client-user',
     'client-user@test.local',
+    TEST_PASSWORD
+  );
+  await keycloakAdmin.assignRoleToUser(realmName, userId, OTP_ROLE);
+
+  await setupRequiredFlow(realmName);
+}
+
+async function setupFormHintRealm() {
+  const realmName = 'test-form-hint';
+
+  if (await keycloakAdmin.realmExists(realmName)) {
+    await keycloakAdmin.deleteRealm(realmName);
+  }
+
+  await keycloakAdmin.createRealm(realmName);
+  await keycloakAdmin.configureSmtp(realmName);
+  await keycloakAdmin.createTestClient(realmName);
+  await keycloakAdmin.createRole(realmName, OTP_ROLE);
+  // The hint next to the code field, with a link to where the code is delivered
+  await keycloakAdmin.setLocalizationText(
+    realmName,
+    'en',
+    'loginEmailOtpHint',
+    'Delivered to the <a href="https://chat.example.com/room?x=1" target="_blank">Team chat</a> room'
+  );
+
+  const userId = await keycloakAdmin.createUser(
+    realmName,
+    'hint-user',
+    'hint-user@test.local',
     TEST_PASSWORD
   );
   await keycloakAdmin.assignRoleToUser(realmName, userId, OTP_ROLE);

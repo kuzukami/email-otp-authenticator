@@ -146,6 +146,8 @@ The OTP entry form is rendered from the FreeMarker template `login-email-otp.ftl
 
 Both are set only when the authenticated user has a non-empty email; templates should guard with FreeMarker defaults (e.g. `${maskedEmail!''}`) to stay safe.
 
+To show a hint next to the code field (e.g. where the code is delivered) without overriding the template, define the message `loginEmailOtpHint` in your login theme or as a realm localization text. It is rendered through `kcSanitize`, so links such as `<a href="https://chat.example.com/room" target="_blank">Team chat</a>` are kept. When the message is not defined, nothing is shown.
+
 
 ## Installation
 
